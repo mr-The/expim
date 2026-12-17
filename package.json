@@ -1,0 +1,32 @@
+{
+  "name": "expim-analytics",
+  "version": "1.0.0",
+  "description": "Прототип внутренней системы управленческой аналитики EXPIM (FIFO + маркетплейсы Ozon/WB)",
+  "type": "module",
+  "scripts": {
+    "dev:server": "tsx watch --no-warnings=ExperimentalWarning server/src/index.ts",
+    "dev:client": "npm --prefix client run dev",
+    "dev": "concurrently -n api,web -c blue,green \"npm run dev:server\" \"npm run dev:client\"",
+    "build:server": "tsc -p tsconfig.json && node -e \"const fs = require('fs'); fs.mkdirSync('dist/server/src/db', { recursive: true }); fs.copyFileSync('server/src/db/schema.sql', 'dist/server/src/db/schema.sql'); fs.copyFileSync('server/src/db/report.sql', 'dist/server/src/db/report.sql');\"",
+    "build:client": "npm --prefix client run build",
+    "build": "npm run build:server && npm run build:client",
+    "start": "node --no-warnings=ExperimentalWarning dist/server/src/index.js",
+    "seed": "tsx --no-warnings=ExperimentalWarning server/src/db/seed.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit && npm --prefix client run typecheck"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.1",
+    "@types/node": "^22.14.0",
+    "concurrently": "^9.1.2",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
+  }
+}

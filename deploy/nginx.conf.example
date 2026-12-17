@@ -1,0 +1,20 @@
+# Пример конфигурации Nginx для публикации на поддомене
+# 1. Скопируйте в /etc/nginx/sites-available/expim.example.ru
+# 2. Включите: ln -s /etc/nginx/sites-available/expim.example.ru /etc/nginx/sites-enabled/
+# 3. Проверьте: nginx -t && systemctl reload nginx
+# 4. Выпустите TLS-сертификат: certbot --nginx -d expim.example.ru
+
+server {
+    listen 80;
+    server_name expim.example.ru;
+
+    location / {
+        proxy_pass http://127.0.0.1:3010;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 60s;
+    }
+}

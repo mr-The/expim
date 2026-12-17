@@ -1,0 +1,12 @@
+node_modules/
+client/node_modules/
+dist/
+client/dist/
+data/
+*.db
+*.db-wal
+*.db-shm
+.env
+.DS_Store
+*.tsbuildinfo
+02. Тестовое задание EXPIM • Fullstack и AI.md
